@@ -14,11 +14,23 @@ The homepage uses `src/site.js` for its interactions. GSAP handles the hero entr
 
 ## Content to replace before launch
 
-- Confirmed event names, dates, start times, venue, arrondissement, and prices in the homepage and event pages. Single and Double booking URLs are now present.
+- Confirmed event name, date, start time, and ticket prices. The event address and Single and Double booking URLs are present.
 - Real Desi Events photos in `public/images/`.
 - Confirmed age, dress, group, and refund policies.
 - Mailing list backend, consent wording, organiser identity, privacy contact, service provider details, and final privacy policy wording.
 - Official social, contact, and legal links.
+
+## Ticket delivery setup
+
+The site includes a ticket page at `/ticket/` and a Vercel Function at `/api/ticket`. The function retrieves the Checkout Session from Stripe, requires a completed live payment, and matches its Payment Link to one of the two ticket links before showing a downloadable card. No Stripe key is stored in the repository.
+
+To activate post-payment delivery:
+
+1. Add `STRIPE_SECRET_KEY` to the **Production** environment of the `events-of-paris` Vercel project. Use the live secret key for the Stripe account that owns both Payment Links. Redeploy after adding it.
+2. In Stripe, edit **both** Payment Links. Under **After the payment**, choose **Redirect to your website** and enter `https://desiparis.com/ticket/?session_id={CHECKOUT_SESSION_ID}`.
+3. Run a real low-value purchase on each link and confirm that the ticket type, holder and download match the order. Test payments cannot issue tickets on the live site.
+
+The ticket page deliberately refuses to issue a card if payment is incomplete, if verification is not configured, or if the payment came from another Stripe link. Date and time remain marked to be announced. The card is proof of payment, not a check-in or anti-reuse system.
 
 ## Design and licences
 

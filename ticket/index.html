@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Your ticket | Desi Events</title>
+  <link rel="icon" type="image/svg+xml" href="../public/images/desi-events-mark.svg">
+  <link rel="stylesheet" href="../src/ticket.css">
+  <script src="../src/ticket.js" defer></script>
+</head>
+<body>
+  <header class="ticket-header">
+    <a class="brand" href="../" aria-label="Desi Events home">desi<span>.</span>events</a>
+    <a class="back-link" href="../events/">View event details ↗</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <span class="eyebrow">YOUR DESI NIGHT</span>
+      <h1 id="page-title">Checking your payment<span class="pink">.</span></h1>
+      <p id="page-description">We’re confirming your ticket with Stripe. This usually takes a moment.</p>
+    </div>
+
+    <div id="ticket-status" class="status" role="status" aria-live="polite">Checking payment…</div>
+
+    <section id="ticket-content" hidden aria-label="Your ticket">
+      <article class="ticket-card" id="ticket-card">
+        <div class="ticket-art" aria-hidden="true"><div class="ticket-orbit"></div><span>GOOD<br>NIGHTS<br><i>hit different.</i></span></div>
+        <div class="ticket-info">
+          <div class="ticket-top"><span>DESI EVENTS · PARIS</span><span id="ticket-type">SINGLE TICKET</span></div>
+          <h2>The next<br><em>Desi night.</em></h2>
+          <p class="ticket-subtitle">Bollywood sounds. Paris energy. Your invitation.</p>
+          <div class="ticket-facts">
+            <div><span>DATE &amp; TIME</span><strong>To be announced</strong></div>
+            <div><span>VENUE ADDRESS</span><strong>7–11 Allée Gabriel Zirnhelt<br>93110 Rosny-sous-Bois</strong></div>
+            <div><span>TICKET HOLDER</span><strong id="ticket-holder">Guest</strong></div>
+          </div>
+          <div class="ticket-bottom"><span>PAYMENT VERIFIED BY STRIPE</span><span id="ticket-reference">REFERENCE</span></div>
+        </div>
+      </article>
+
+      <div class="ticket-actions">
+        <button type="button" id="download-ticket" class="primary-action">Download ticket card ↓</button>
+        <button type="button" id="print-ticket" class="secondary-action">Print / save as PDF ↗</button>
+      </div>
+      <p class="ticket-note">Keep this card and your Stripe receipt. Event date and time will be announced by the organiser. Your ticket link contains your order reference, so share it only with people you trust.</p>
+    </section>
+
+    <p class="support">Need help? Keep your Stripe receipt and contact the organiser through the channel where you received your booking link.</p>
+  </main>
+</body>
+</html>

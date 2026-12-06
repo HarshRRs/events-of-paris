@@ -52,3 +52,5 @@
 @media(max-width:700px){.page-shell{padding:0 20px}.page-intro{display:block;padding:58px 0 40px}.page-intro h1{font-size:clamp(54px,12vw,78px)}.page-intro p{font-size:17px;margin-top:25px}.preview-banner{display:block}.preview-banner strong{display:block;margin-bottom:5px}.page-section{padding:60px 0 80px}.page-section-title{display:block}.page-section-title p{margin-top:15px}.editorial-event{display:block}.editorial-event .event-visual{min-height:390px}.event-copy{padding:30px 25px 35px}.event-copy h3{font-size:44px}.detail-grid{display:flex;flex-direction:column;padding:55px 0 80px}.detail-title{font-size:clamp(55px,12vw,78px)}.detail-image{order:-1;aspect-ratio:4/3}.detail-panel{padding:25px}.privacy-wrap{padding:55px 0 80px}.privacy-title{font-size:clamp(52px,11vw,74px)}}
 @media(max-width:390px){.facts>div,.detail-panel .facts>div{grid-template-columns:1fr;gap:4px}.event-visual .poster-words{font-size:47px}.editorial-event .event-visual{min-height:340px}}
 
+
+.detail-panel .ticket-actions{margin:0 0 18px}

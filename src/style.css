@@ -57,3 +57,5 @@
 @media(prefers-reduced-motion:reduce){.hero-webgl{display:none;transition:none}}
 .signup-consent a,.footer-bottom span a{text-decoration:underline;text-underline-offset:3px}
 
+
+.ticket-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.button-outline{border:1.5px solid #171717;background:transparent;color:#171717;transition:background-color .18s ease,color .18s ease,transform .18s ease}.button-outline:hover{background:#171717;color:#fff;transform:translateY(-2px)}.ticket-note{font-size:13px;line-height:1.5;color:#666;flex-basis:100%}@media(max-width:390px){.ticket-actions .button{width:100%}}@media(prefers-reduced-motion:reduce){.button-outline{transition:none}}

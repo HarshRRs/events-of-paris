@@ -1,6 +1,6 @@
 # Desi Events website
 
-Light themed, responsive website for Desi Events. The root `index.html` runs without a build step. The site also includes an events index (`events/index.html`), next event preview (`events/next/index.html`), and current privacy information (`privacy/index.html`). Event listings, ticket availability, gallery images, policies, contact details, and email signup are explicitly marked as previews until the organiser provides real information.
+Light themed, responsive website for Desi Events. The root `index.html` runs without a build step. The site also includes an events index (`events/index.html`), next event preview (`events/next/index.html`), and current privacy information (`privacy/index.html`). The next event offers Single and Double Stripe checkout links. Its date, venue, and other unconfirmed details remain marked as pending. Gallery images, policies, contact details, and email signup remain previews until the organiser provides real information.
 
 ## Run
 
@@ -14,7 +14,7 @@ The homepage uses `src/site.js` for its interactions. GSAP handles the hero entr
 
 ## Content to replace before launch
 
-- Confirmed event names, dates, start times, venue, arrondissement, prices, and booking URLs in the homepage and event pages.
+- Confirmed event names, dates, start times, venue, arrondissement, and prices in the homepage and event pages. Single and Double booking URLs are now present.
 - Real Desi Events photos in `public/images/`.
 - Confirmed age, dress, group, and refund policies.
 - Mailing list backend, consent wording, organiser identity, privacy contact, service provider details, and final privacy policy wording.

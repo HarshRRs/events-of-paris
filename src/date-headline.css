@@ -1,0 +1,25 @@
+.hero h1.hero-event-title {
+  font-size: clamp(52px, 5.8vw, 94px);
+  line-height: .92;
+  margin-top: 34px;
+  margin-bottom: 30px;
+  white-space: nowrap;
+}
+
+.hero-event-title .hero-line-wrap:first-child {
+  letter-spacing: -.09em;
+}
+
+@media (max-width: 700px) {
+  .hero h1.hero-event-title {
+    font-size: clamp(42px, 10.2vw, 72px);
+    margin-top: 28px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1.hero-event-title {
+    font-size: 10vw;
+  }
+}

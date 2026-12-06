@@ -46,10 +46,10 @@ function drawTicket(ticket) {
   ctx.fillText(`${ticket.ticketType.toUpperCase()} TICKET`, 540, 143);
   ctx.fillStyle = '#171717';
   ctx.font = '900 83px Arial, sans-serif';
-  ctx.fillText('The next', 535, 280);
+  ctx.fillText('20 December', 535, 280);
   ctx.fillStyle = '#da3d7b';
   ctx.font = 'italic 86px Georgia, serif';
-  ctx.fillText('Desi night.', 535, 375);
+  ctx.fillText('Party.', 535, 375);
   ctx.fillStyle = '#555';
   ctx.font = '26px Arial, sans-serif';
   ctx.fillText('Bollywood sounds. Paris energy. Your invitation.', 540, 425);
@@ -61,7 +61,7 @@ function drawTicket(ticket) {
   ctx.fillText('TICKET HOLDER', 540, 700);
   ctx.fillStyle = '#171717';
   ctx.font = '700 25px Arial, sans-serif';
-  ctx.fillText('To be announced', 540, 532);
+  ctx.fillText('20 December 2026 · Time TBA', 540, 532);
   ctx.fillText('7–11 Allée Gabriel Zirnhelt', 540, 620);
   ctx.fillText('93110 Rosny-sous-Bois', 540, 652);
   ctx.fillText(fitText(ctx, ticket.holder, 780), 540, 735);

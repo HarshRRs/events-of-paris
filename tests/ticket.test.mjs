@@ -45,6 +45,7 @@ test('issues a Single ticket only for a paid matching Payment Link', async () =>
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store, private');
   assert.equal(ticket.ticketType, 'Single');
+  assert.equal(ticket.date, '20 December 2026');
   assert.equal(ticket.holder, 'A. Guest');
   assert.match(ticket.venue, /Rosny-sous-Bois/);
 });

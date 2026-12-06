@@ -51,8 +51,8 @@ export async function verifyTicket(request) {
       ticketType,
       holder: session.customer_details?.name?.trim() || 'Guest',
       reference: session.id,
-      event: 'The next Desi night',
-      date: 'To be announced',
+      event: '20 December Party',
+      date: '20 December 2026',
       venue: '7–11 Allée Gabriel Zirnhelt, 93110 Rosny-sous-Bois',
     });
   } catch (error) {

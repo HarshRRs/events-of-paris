@@ -1,6 +1,6 @@
 # Desi Events website
 
-Light themed, responsive website for Desi Events. The root `index.html` runs without a build step. The site also includes an events index (`events/index.html`), next event preview (`events/next/index.html`), and current privacy information (`privacy/index.html`). The next event offers Single and Double Stripe checkout links. Its date, venue, and other unconfirmed details remain marked as pending. Gallery images, policies, contact details, and email signup remain previews until the organiser provides real information.
+Light themed, responsive website for Desi Events. The root `index.html` runs without a build step. The site also includes an events index (`events/index.html`), next event page (`events/next/index.html`), and current privacy information (`privacy/index.html`). The 20 December 2026 party offers Single and Double Stripe checkout links. Its start time and other unconfirmed details remain marked as pending. Gallery images, policies, contact details, and email signup remain previews until the organiser provides real information.
 
 ## Run
 
@@ -14,7 +14,7 @@ The homepage uses `src/site.js` for its interactions. GSAP handles the hero entr
 
 ## Content to replace before launch
 
-- Confirmed event name, date, start time, and ticket prices. The event address and Single and Double booking URLs are present.
+- Confirmed event start time and ticket prices. The event date, address, and Single and Double booking URLs are present.
 - Real Desi Events photos in `public/images/`.
 - Confirmed age, dress, group, and refund policies.
 - Mailing list backend, consent wording, organiser identity, privacy contact, service provider details, and final privacy policy wording.
@@ -30,7 +30,7 @@ To activate post-payment delivery:
 2. In Stripe, edit **both** Payment Links. Under **After the payment**, choose **Redirect to your website** and enter `https://desiparis.com/ticket/?session_id={CHECKOUT_SESSION_ID}`.
 3. Run a real low-value purchase on each link and confirm that the ticket type, holder and download match the order. Test payments cannot issue tickets on the live site.
 
-The ticket page deliberately refuses to issue a card if payment is incomplete, if verification is not configured, or if the payment came from another Stripe link. Date and time remain marked to be announced. The card is proof of payment, not a check-in or anti-reuse system.
+The ticket page deliberately refuses to issue a card if payment is incomplete, if verification is not configured, or if the payment came from another Stripe link. The start time remains marked to be announced. The card is proof of payment, not a check-in or anti-reuse system.
 
 ## Design and licences
 

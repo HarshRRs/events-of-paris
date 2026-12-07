@@ -1,0 +1,48 @@
+.ticket-art {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  background: linear-gradient(155deg, #4b0a12, #1c0929);
+}
+
+.ticket-art::after {
+  display: none;
+}
+
+.ticket-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+}
+
+.ticket-art > .ticket-art-caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px 30px;
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: .94;
+  letter-spacing: -.06em;
+}
+
+.ticket-art-caption i {
+  margin-top: 8px;
+  font-size: .56em;
+  letter-spacing: -.03em;
+  color: #ffe1a1;
+}
+
+@media (max-width: 800px) {
+  .ticket-art {
+    min-height: 0;
+  }
+
+  .ticket-art > .ticket-art-caption {
+    padding: 20px 25px 24px;
+  }
+}

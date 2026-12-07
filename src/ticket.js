@@ -11,7 +11,7 @@ function showError(message) {
   description.textContent = 'We can only issue a ticket after Stripe confirms a completed payment.';
 }
 
-function drawTicket(ticket) {
+async function drawTicket(ticket) {
   const canvas = document.createElement('canvas');
   canvas.width = 1400;
   canvas.height = 820;
@@ -19,24 +19,22 @@ function drawTicket(ticket) {
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  const gradient = ctx.createLinearGradient(0, 0, 490, 820);
-  gradient.addColorStop(0, '#ee744d');
-  gradient.addColorStop(.46, '#d33f80');
-  gradient.addColorStop(1, '#472666');
+  const poster = new Image();
+  poster.src = '/public/images/christmas-event.png';
+  await poster.decode();
+  ctx.drawImage(poster, 0, 0, 480, 480);
+
+  const gradient = ctx.createLinearGradient(0, 480, 480, 820);
+  gradient.addColorStop(0, '#4b0a12');
+  gradient.addColorStop(1, '#1c0929');
   ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 480, 820);
-  ctx.strokeStyle = '#ffffff88';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.ellipse(180, 350, 340, 190, -.45, 0, Math.PI * 2);
-  ctx.stroke();
+  ctx.fillRect(0, 480, 480, 340);
   ctx.fillStyle = '#fff';
-  ctx.font = '900 83px Arial, sans-serif';
-  ctx.fillText('GOOD', 48, 575);
-  ctx.fillText('NIGHTS', 48, 662);
-  ctx.fillStyle = '#ffdf74';
-  ctx.font = 'italic 38px Georgia, serif';
-  ctx.fillText('hit different.', 52, 723);
+  ctx.font = '900 61px Arial, sans-serif';
+  ctx.fillText('DESI PARIS', 35, 620);
+  ctx.fillStyle = '#ffe1a1';
+  ctx.font = 'italic 43px Georgia, serif';
+  ctx.fillText('Christmas Event', 38, 695);
 
   ctx.fillStyle = '#171717';
   ctx.font = '800 23px Arial, sans-serif';
@@ -57,14 +55,17 @@ function drawTicket(ticket) {
   ctx.fillStyle = '#777';
   ctx.font = '800 18px Arial, sans-serif';
   ctx.fillText('DATE & TIME', 540, 500);
-  ctx.fillText('VENUE ADDRESS', 540, 585);
-  ctx.fillText('TICKET HOLDER', 540, 700);
+  ctx.fillText('VENUE ADDRESS', 540, 573);
+  ctx.fillText('TICKET HOLDER', 540, 706);
   ctx.fillStyle = '#171717';
   ctx.font = '700 25px Arial, sans-serif';
-  ctx.fillText('20 December 2026 · Time TBA', 540, 532);
-  ctx.fillText('7–11 Allée Gabriel Zirnhelt', 540, 620);
-  ctx.fillText('93110 Rosny-sous-Bois', 540, 652);
-  ctx.fillText(fitText(ctx, ticket.holder, 780), 540, 735);
+  ctx.fillText('20 December 2026 · 7:00 PM onwards', 540, 532);
+  ctx.font = '700 22px Arial, sans-serif';
+  ctx.fillText('Shalimar Restaurant', 540, 606);
+  ctx.fillText('7–11 Allée Gabriel Zirnhelt', 540, 636);
+  ctx.fillText('93110 Rosny-sous-Bois', 540, 666);
+  ctx.font = '700 25px Arial, sans-serif';
+  ctx.fillText(fitText(ctx, ticket.holder, 780), 540, 737);
 
   ctx.setLineDash([9, 9]);
   ctx.strokeStyle = '#c8c1bc';
@@ -93,7 +94,14 @@ function fitText(ctx, value, maxWidth) {
 
 document.querySelector('#download-ticket').addEventListener('click', async () => {
   if (!verifiedTicket) return;
-  const canvas = drawTicket(verifiedTicket);
+  let canvas;
+  try {
+    canvas = await drawTicket(verifiedTicket);
+  } catch {
+    status.textContent = 'The artwork could not be loaded. Please use Print / save as PDF instead.';
+    status.hidden = false;
+    return;
+  }
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) {
     status.textContent = 'The download could not be created. Please use Print / save as PDF instead.';

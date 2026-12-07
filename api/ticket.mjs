@@ -51,9 +51,10 @@ export async function verifyTicket(request) {
       ticketType,
       holder: session.customer_details?.name?.trim() || 'Guest',
       reference: session.id,
-      event: '20 December Party',
+      event: 'Desi Paris Christmas Event',
       date: '20 December 2026',
-      venue: '7–11 Allée Gabriel Zirnhelt, 93110 Rosny-sous-Bois',
+      time: '7:00 PM onwards',
+      venue: 'Shalimar Restaurant, 7–11 Allée Gabriel Zirnhelt, 93110 Rosny-sous-Bois',
     });
   } catch (error) {
     console.error('Ticket verification failed:', error.message);

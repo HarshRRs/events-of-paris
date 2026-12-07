@@ -30,7 +30,7 @@ To activate post-payment delivery:
 2. In Stripe, edit **both** Payment Links. Under **After the payment**, choose **Redirect to your website** and enter `https://desiparis.com/ticket/?session_id={CHECKOUT_SESSION_ID}`.
 3. Run a real low-value purchase on each link and confirm that the ticket type, holder and download match the order. Test payments cannot issue tickets on the live site.
 
-The ticket page deliberately refuses to issue a card if payment is incomplete, if verification is not configured, or if the payment came from another Stripe link. The card includes the organiser's event date and start time plus artwork generated from the supplied Christmas poster reference. It is proof of payment, not a check-in or anti-reuse system.
+The ticket page deliberately refuses to issue a card if payment is incomplete, if verification is not configured, or if the payment came from another Stripe link. The card includes the organiser's event date and start time plus artwork generated from the supplied Christmas poster reference. The same artwork appears beside the homepage ticket options and on the event pages. It is proof of payment, not a check-in or anti-reuse system.
 
 ## Design and licences
 
